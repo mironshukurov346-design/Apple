@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apple Style Mega Menu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Apple-ga xos silliq o'tish */
+      #mega-menu {
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .menu-item-link {
+        transition: transform 0.4s ease, opacity 0.4s ease;
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      .menu-active .menu-item-link {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      /* Har bir link ketma-ket chiqishi uchun delay */
+      .menu-active .menu-item-link:nth-child(1) {
+        transition-delay: 0.1s;
+      }
+      .menu-active .menu-item-link:nth-child(2) {
+        transition-delay: 0.15s;
+      }
+      .menu-active .menu-item-link:nth-child(3) {
+        transition-delay: 0.2s;
+      }
+      .menu-active .menu-item-link:nth-child(4) {
+        transition-delay: 0.25s;
+      }
+    </style>
+  </head>
+
+  <body class="bg-white text-[#1d1d1f] font-sans">
+    <header
+      class="fixed top-0 left-0 w-full h-[48px] bg-white/80 backdrop-blur-md z-[60] border-b border-gray-200"
+    >
+      <div
+        class="max-w-[1024px] mx-auto h-full flex items-center justify-between px-4"
+      >
+        <a href="#" class="transition-opacity hover:opacity-70">
+          <svg height="18" viewBox="0 0 384 512" fill="currentColor">
+            <path
+              d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"
+            />
+          </svg>
+        </a>
+
+        <nav class="hidden md:block">
+          <ul class="flex gap-8 text-[12px] text-[#1d1d1f]/80">
+            <li
+              class="transition-colors cursor-pointer nav-trigger hover:text-black"
+              data-menu="store"
+            >
+              Store
+            </li>
+            <li
+              class="transition-colors cursor-pointer nav-trigger hover:text-black"
+              data-menu="mac"
+            >
+              Mac
+            </li>
+            <li
+              class="transition-colors cursor-pointer nav-trigger hover:text-black"
+              data-menu="ipad"
+            >
+              iPad
+            </li>
+            <li
+              class="transition-colors cursor-pointer nav-trigger hover:text-black"
+              data-menu="iphone"
+            >
+              iPhone
+            </li>
+            <li
+              class="transition-colors cursor-pointer nav-trigger hover:text-black"
+              data-menu="watch"
+            >
+              Watch
+            </li>
+            <li
+              class="transition-colors cursor-pointer nav-trigger hover:text-black"
+              data-menu="support"
+            >
+              Support
+            </li>
+          </ul>
+        </nav>
+
+        <div class="flex items-center gap-[25px] text-[#1d1d1f]/80">
+          <button
+            class="transition-opacity duration-300 hover:opacity-100 focus:outline-none"
+          >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 18 18"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M16.8 15.7L13.1 12C14 10.8 14.6 9.2 14.6 7.5C14.6 3.6 11.5 0.5 7.6 0.5C3.7 0.5 0.5 3.6 0.5 7.5C0.5 11.4 3.7 14.5 7.6 14.5C9.2 14.5 10.7 14 11.9 13.1L15.6 16.8C15.8 17 16.1 17.1 16.3 17.1C16.5 17.1 16.8 17 17 16.8C17.3 16.5 17.3 16 17 15.7L16.8 15.7ZM2 7.5C2 4.4 4.5 1.9 7.6 1.9C10.7 1.9 13.2 4.4 13.2 7.5C13.2 10.6 10.7 13.1 7.6 13.1C4.5 13.1 2 10.6 2 7.5Z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+
+          <button
+            class="transition-opacity duration-300 hover:opacity-100 focus:outline-none"
+          >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 17 18"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M14.5 5.5H12.6C12.3 2.7 10.1 0.5 7.5 0.5C4.9 0.5 2.7 2.7 2.4 5.5H0.5V15.5C0.5 16.6 1.4 17.5 2.5 17.5H12.5C13.6 17.5 14.5 16.6 14.5 15.5V5.5ZM7.5 1.9C9.2 1.9 10.7 3.4 11 5.5H4C4.3 3.4 5.8 1.9 7.5 1.9ZM13.1 15.5C13.1 15.8 12.8 16.1 12.5 16.1H2.5C2.2 16.1 1.9 15.8 1.9 15.5V6.9H13.1V15.5Z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mt-24 text-center">
+      <h1 class="text-4xl mt-[40px] font-bold">
+        Welcome to <span id="typed2" class="text-blue-700"></span>
+      </h1>
+    </main>
+
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+    <main class="">
+      <div class="flex items-center justify-center p-5">
+        <div class="p-5 bg-gray-200 rounded-lg">
+          <div class="flex">
+            <div
+              class="flex items-center justify-center w-10 p-5 bg-white border-r border-gray-200 rounded-tl-lg rounded-bl-lg"
+            >
+              <svg
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+                class="absolute w-5 transition pointer-events-none fill-gray-500"
+              >
+                <path
+                  d="M16.72 17.78a.75.75 0 1 0 1.06-1.06l-1.06 1.06ZM9 14.5A5.5 5.5 0 0 1 3.5 9H2a7 7 0 0 0 7 7v-1.5ZM3.5 9A5.5 5.5 0 0 1 9 3.5V2a7 7 0 0 0-7 7h1.5ZM9 3.5A5.5 5.5 0 0 1 14.5 9H16a7 7 0 0 0-7-7v1.5Zm3.89 10.45 3.83 3.83 1.06-1.06-3.83-3.83-1.06 1.06ZM14.5 9a5.48 5.48 0 0 1-1.61 3.89l1.06 1.06A6.98 6.98 0 0 0 16 9h-1.5Zm-1.61 3.89A5.48 5.48 0 0 1 9 14.5V16a6.98 6.98 0 0 0 4.95-2.05l-1.06-1.06Z"
+                ></path>
+              </svg>
+            </div>
+            <input
+              type="text"
+              class="w-full max-w-[160px] bg-white pl-2 text-base font-semibold outline-0 search"
+              placeholder="Search..."
+              id="searchInput"
+            />
+            <input
+              type="button"
+              value="Search"
+              class="p-2 font-semibold text-white transition-colors bg-blue-500 rounded-tr-lg rounded-br-lg search_btn hover:bg-blue-800"
+              id="searchBtn"
+            />
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <section class="max-w-[1400px] mx-auto px-6 py-16">
+        <h1 class="text-5xl font-extrabold text-center text-[#1d1d1f] mb-12">
+          Apple Premium Collection
+        </h1>
+
+        <!-- Products grid -->
+        <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- AirPods Max -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/airpods-max-select-spacegray-202011?wid=470&hei=556&fmt=png-alpha&.v=1604021221000"
+              alt="AirPods Max"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold text-[#1d1d1f]">AirPods Max</h2>
+              <p class="mt-2 text-gray-500">
+                Symphonic boom sound, over-ear premium headphones.
+              </p>
+              <p class="mt-3 text-xl font-bold">$549</p>
+              <a
+                href="https://www.apple.com/airpods-max/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- HomePod -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/homepod-select-midnight-202210?wid=470&hei=556&fmt=png-alpha&.v=1670557210097"
+              alt="HomePod"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold text-[#1d1d1f]">HomePod</h2>
+              <p class="mt-2 text-gray-500">Immersive sound for your space.</p>
+              <p class="mt-3 text-xl font-bold">$299</p>
+              <a
+                href="https://www.apple.com/homepod/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- iPad Air -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-air-finish-select-gallery-202211-blue-wifi?wid=5120&hei=2880&fmt=p-jpg&qlt=95&.v=1670863088396"
+              alt="iPad Air"
+              class="object-cover w-full h-56"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold text-[#1d1d1f]">iPad Air</h2>
+              <p class="mt-2 text-gray-500">
+                Thin, powerful, perfect on the go.
+              </p>
+              <p class="mt-3 text-xl font-bold">$599</p>
+              <a
+                href="https://www.apple.com/ipad-air/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- Mac Studio -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mac-studio-select-202203?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1644948781370"
+              alt="Mac Studio"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold text-[#1d1d1f]">Mac Studio</h2>
+              <p class="mt-2 text-gray-500">
+                Supercharged by M4 Max & M3 Ultra.
+              </p>
+              <p class="mt-3 text-xl font-bold">From $1,999</p>
+              <a
+                href="https://www.apple.com/mac-studio/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- Apple Vision Pro -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="./imgs/vision.jpg"
+              alt="Apple Vision Pro"
+              class="object-cover w-full h-56"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold text-[#1d1d1f]">
+                Apple Vision Pro
+              </h2>
+              <p class="mt-2 text-gray-500">Spatial computing reimagined.</p>
+              <p class="mt-3 text-xl font-bold">$3,499</p>
+              <a
+                href="https://www.apple.com/apple-vision-pro/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- Apple Watch Hermès -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="./imgs/hermes.jpg"
+              alt="Apple Watch Hermès"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold text-[#1d1d1f]">
+                Apple Watch Hermès
+              </h2>
+              <p class="mt-2 text-gray-500">Luxury meets innovation.</p>
+              <p class="mt-3 text-xl font-bold">$1,249</p>
+              <a
+                href="https://www.apple.com/apple-watch-hermes/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- Magic Keyboard -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MMMR3?wid=1144&hei=1144&fmt=jpeg&qlt=90&.v=1645719947833"
+              alt="Magic Keyboard"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold text-[#1d1d1f]">
+                Magic Keyboard w/ Touch ID
+              </h2>
+              <p class="mt-2 text-gray-500">Full-size keyboard for Mac.</p>
+              <p class="mt-3 text-xl font-bold">$199</p>
+              <a
+                href="https://www.apple.com/shop/product/MMMR3"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- Magic Mouse -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MMMQ3?wid=1144&hei=1144&fmt=jpeg&qlt=90&.v=1645138486301"
+              alt="Magic Mouse"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold text-[#1d1d1f]">
+                Magic Mouse USB-C
+              </h2>
+              <p class="mt-2 text-gray-500">Multi-touch mouse in black.</p>
+              <p class="mt-3 text-xl font-bold">$99</p>
+              <a
+                href="https://www.apple.com/shop/product/MMMQ3"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- Apple Watch Nike -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="./imgs/nike.jpg"
+              alt="Apple Watch Nike"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold">Apple Watch Nike</h2>
+              <p class="mt-2 text-gray-500">Built for runners and athletes.</p>
+              <p class="mt-3 text-xl font-bold">$399</p>
+              <a
+                href="https://www.apple.com/apple-watch-nike/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- Apple Watch SE -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/watch-case-44-aluminum-silver-nc-se?wid=1000&hei=1000&fmt=png-alpha&.v=1724870719338"
+              alt="Apple Watch SE"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold">Apple Watch SE</h2>
+              <p class="mt-2 text-gray-500">
+                Essential features at a great value.
+              </p>
+              <p class="mt-3 text-xl font-bold">$249</p>
+              <a
+                href="https://www.apple.com/apple-watch-se/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- iMac 24" -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/imac-24-blue-selection-hero-202104?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1617492405000"
+              alt="iMac 24"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold">iMac 24″</h2>
+              <p class="mt-2 text-gray-500">
+                M3 chip with 4.5K Retina display.
+              </p>
+              <p class="mt-3 text-xl font-bold">$1,299</p>
+              <a
+                href="https://www.apple.com/imac/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- MacBook Pro -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp14-spacegray-select-202310?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1697230830200"
+              alt="MacBook Pro"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold">MacBook Pro</h2>
+              <p class="mt-2 text-gray-500">M3 Pro performance powerhouse.</p>
+              <p class="mt-3 text-xl font-bold">$1,999</p>
+              <a
+                href="https://www.apple.com/macbook-pro/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- MacBook Air -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba13-midnight-select-202402?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1708367688034"
+              alt="MacBook Air"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold">MacBook Air</h2>
+              <p class="mt-2 text-gray-500">Light. Fast. All-day battery.</p>
+              <p class="mt-3 text-xl font-bold">$1,099</p>
+              <a
+                href="https://www.apple.com/macbook-air/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- AirPods Pro -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MQD83?wid=1144&hei=1144&fmt=jpeg&qlt=90&.v=1660803972361"
+              alt="AirPods Pro"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold">AirPods Pro</h2>
+              <p class="mt-2 text-gray-500">Active Noise Cancellation.</p>
+              <p class="mt-3 text-xl font-bold">$249</p>
+              <a
+                href="https://www.apple.com/airpods-pro/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- Apple Pencil -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MUWA3?wid=1144&hei=1144&fmt=jpeg&qlt=90&.v=1698937095391"
+              alt="Apple Pencil"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold">Apple Pencil</h2>
+              <p class="mt-2 text-gray-500">Precision for creativity.</p>
+              <p class="mt-3 text-xl font-bold">$79</p>
+              <a
+                href="https://www.apple.com/apple-pencil/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- Apple TV 4K -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/apple-tv-4k-hero-select-202210?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1664896361164"
+              alt="Apple TV 4K"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold">Apple TV 4K</h2>
+              <p class="mt-2 text-gray-500">Cinematic experience at home.</p>
+              <p class="mt-3 text-xl font-bold">$129</p>
+              <a
+                href="https://www.apple.com/apple-tv-4k/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- iPhone 16 Pro Max -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="./imgs/16.jpg"
+              alt="iPhone 16 Pro Max"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold">iPhone 16 Pro Max</h2>
+              <p class="mt-2 text-gray-500">
+                The ultimate iPhone with titanium design.
+              </p>
+              <p class="mt-3 text-xl font-bold">From $1,199</p>
+              <a
+                href="https://www.apple.com/iphone-16-pro/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- iPhone 16 Pro -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="./imgs/16 pro.jpg"
+              alt="iPhone 16 Pro"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold">iPhone 16 Pro</h2>
+              <p class="mt-2 text-gray-500">Pro camera system with 5x zoom.</p>
+              <p class="mt-3 text-xl font-bold">From $999</p>
+              <a
+                href="https://www.apple.com/iphone-16-pro/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- iPhone 16 -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="imgs/download.jpg"
+              alt="iPhone 16"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold">iPhone 16</h2>
+              <p class="mt-2 text-gray-500">
+                A total powerhouse with vibrant colors.
+              </p>
+              <p class="mt-3 text-xl font-bold">From $799</p>
+              <a
+                href="https://www.apple.com/iphone-16/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- iPhone 15 -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="./imgs/15.jpg"
+              alt="iPhone 15"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold">iPhone 15</h2>
+              <p class="mt-2 text-gray-500">Dynamic Island and USB-C.</p>
+              <p class="mt-3 text-xl font-bold">From $699</p>
+              <a
+                href="https://www.apple.com/iphone-15/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+
+          <!-- iPhone SE -->
+          <div
+            class="overflow-hidden transition bg-white shadow-lg product-card rounded-3xl hover:shadow-2xl"
+          >
+            <img
+              src="./imgs/se.jpg"
+              alt="iPhone SE"
+              class="object-contain w-full h-56 p-4 bg-gray-50"
+            />
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold">iPhone SE</h2>
+              <p class="mt-2 text-gray-500">Serious power. Serious value.</p>
+              <p class="mt-3 text-xl font-bold">From $429</p>
+              <a
+                href="https://www.apple.com/iphone-se/"
+                class="block py-2 mt-5 font-medium text-center text-white bg-black rounded-full hover:bg-gray-900"
+                >Learn More</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
